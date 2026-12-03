@@ -37,7 +37,7 @@ main {
   justify-content: space-between;
   align-items: center;
   gap: .75rem;
-  padding: clamp(.75rem, 1.8vw, 1.5rem) var(--section-inset);
+  padding: clamp(.75rem, 1.8vmin, 2.5rem) var(--section-inset);
   color: var(--ink);
   background: var(--paper);
 }
@@ -46,7 +46,7 @@ main {
   grid-template-columns: minmax(0, 8fr) minmax(0, 12fr);
   align-items: center;
   gap: 9%;
-  width: clamp(6.7rem, 18vw, 12rem);
+  width: clamp(6.7rem, 4rem + 8.5vw, 24rem);
 }
 .stamp {
   position: relative;
@@ -80,7 +80,7 @@ main {
 .tagline {
   border-inline-start: 1px solid currentColor;
   padding-inline-start: clamp(.55rem, 2vw, 1.25rem);
-  font: 600 clamp(.875rem, 1.2vw, 1.15rem)/1.2 var(--display);
+  font: 600 clamp(.875rem, .6rem + .55vw, 2rem)/1.2 var(--display);
 }
 
 .preferences, .language-options {
@@ -92,14 +92,14 @@ main {
 .preferences a, .preferences button {
   display: inline-flex;
   align-items: center;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--footer-control-size);
+  min-height: var(--footer-control-size);
   justify-content: center;
   color: var(--paper);
   background: transparent;
   border: 1px solid transparent;
   font: inherit;
-  font-size: .9rem;
+  font-size: .9em;
   text-underline-offset: .15em;
 }
 .preferences a { text-decoration: none; }
@@ -107,6 +107,7 @@ main {
 .preferences [aria-current="page"] { font-weight: 700; }
 .preferences button[hidden] { display: none; }
 .preferences button { border-color: var(--paper); cursor: pointer; }
+.preferences button svg { width: clamp(1.25rem, .9vw, 2rem); height: auto; }
 .theme-sun, :root[data-theme="dark"] .theme-moon { display: none; }
 :root[data-theme="dark"] .theme-sun { display: inline; }
 .preferences a:focus-visible, .preferences button:focus-visible {
@@ -163,15 +164,17 @@ main {
 .product-link:hover { text-decoration: underline; }
 .product-link:focus-visible { outline: 3px solid var(--paper); outline-offset: 4px; }
 .site-footer {
+  --footer-control-size: clamp(2.75rem, 1.95vw, 4.25rem);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: .3rem 1rem;
-  font-size: .95rem;
+  font-size: clamp(.95rem, .7rem + .39vw, 1.85rem);
 }
 
 @media (max-width: 42rem) {
+  .wrap { grid-template-rows: auto auto auto; min-height: 0; }
   main { align-items: start; }
   .product {
     grid-template-columns: minmax(0, 1fr) clamp(2.75rem, 14vw, 4rem);
