@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="37.6 East is an independent software studio based in Moscow.">
+  <meta name="description" content="Independent software from Moscow by 37.6 East.">
   <meta name="theme-color" content="#c74834">
   <title>37.6 East · Independent software studio</title>
   <link rel="icon" href="https://avatars.githubusercontent.com/u/359129523?v=4&amp;s=64">
@@ -11,15 +11,13 @@
   <style>
     :root {
       color-scheme: light;
-      --paper: #f1ead9;
-      --ink: #181a19;
-      --muted: #514638;
-      --rule: #a39883;
+      --paper: #ffffff;
+      --ink: #000000;
       --studio-red: #c74834;
-      --action: #9c3224;
+      --rule: color-mix(in srgb, var(--paper) 35%, var(--studio-red));
       --display: "Saira Semi Condensed", "Arial Narrow", system-ui, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
+      color: var(--paper);
+      background: var(--studio-red);
       font: 1rem/1.5 system-ui, sans-serif;
     }
 
@@ -38,8 +36,8 @@
       align-items: center;
       gap: .75rem;
       padding: clamp(.75rem, 1.8vw, 1.5rem) clamp(.75rem, 2.8vw, 2rem);
-      color: var(--paper);
-      background: var(--studio-red);
+      color: var(--ink);
+      background: var(--paper);
     }
     .brand {
       display: grid;
@@ -84,6 +82,7 @@
     }
 
     .product {
+      position: relative;
       display: grid;
       grid-template-columns: minmax(0, 30rem) minmax(6rem, 11rem);
       grid-template-areas: "title mark" "description mark" "action mark";
@@ -94,25 +93,34 @@
       margin-block: clamp(1.25rem, 3vw, 2.5rem) 1.25rem;
       padding: clamp(1.25rem, 4vw, 3.125rem) clamp(.75rem, 4vw, 3rem);
     }
+    .product::before {
+      content: "";
+      position: absolute;
+      inset: -2px auto auto 0;
+      width: 3.25rem;
+      height: 3px;
+      background: var(--paper);
+    }
     .product h2 { grid-area: title; font: 600 clamp(2.15rem, 5vw, 4.125rem)/1.02 var(--display); }
-    .product p { grid-area: description; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.1875rem); max-width: 39ch; }
-    .product-mark { grid-area: mark; display: block; width: 100%; aspect-ratio: 1; height: auto; }
+    .product p { grid-area: description; font-size: clamp(1rem, 1.5vw, 1.1875rem); max-width: 39ch; }
+    .product-mark { grid-area: mark; display: block; width: 100%; aspect-ratio: 1; height: auto; color-scheme: dark; }
     .product-link {
       grid-area: action;
       justify-self: start;
       display: inline-flex;
       align-items: center;
+      gap: .75rem;
       min-height: 48px;
       padding: .6rem 1rem;
       margin-top: .3rem;
-      color: #fffaf1;
-      background: var(--action);
+      color: var(--ink);
+      background: var(--paper);
       font: 700 1.05rem/1.25 var(--display);
       text-decoration: none;
     }
-    .product-link:hover { background: #79251b; text-decoration: underline; }
-    .product-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
-    footer { color: var(--muted); font-size: .95rem; }
+    .product-link:hover { text-decoration: underline; }
+    .product-link:focus-visible { outline: 3px solid var(--paper); outline-offset: 4px; }
+    footer { font-size: .95rem; }
 
     @media (max-width: 42rem) {
       .product {
@@ -137,10 +145,10 @@
         <h2 id="prismestra">Prismestra</h2>
         <p>Sync your PC lighting, LED strips and compatible room lights in one scene on Windows.</p>
         <img class="product-mark" src="assets/prismestra/mark.svg" width="40" height="40" alt="">
-        <a class="product-link" href="https://376east.github.io/prismestra/">Explore Prismestra</a>
+        <a class="product-link" href="https://376east.github.io/prismestra/">Explore Prismestra <span aria-hidden="true">→</span></a>
       </section>
     </main>
-    <footer>37.6 East is based in Moscow.</footer>
+    <footer>Independent software from Moscow.</footer>
   </div>
 </body>
 </html>
