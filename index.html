@@ -13,51 +13,49 @@
       color-scheme: light;
       --paper: #f1ead9;
       --ink: #181a19;
-      --red: #c74834;
-      --body-size: clamp(1rem, .875rem + .35vw, 1.65rem);
-      --heading-font: "Saira Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+      --muted: #514638;
+      --rule: #a39883;
+      --studio-red: #c74834;
+      --action: #9c3224;
+      --display: "Saira Semi Condensed", "Arial Narrow", system-ui, sans-serif;
       color: var(--ink);
       background: var(--paper);
       font: 1rem/1.5 system-ui, sans-serif;
     }
 
-    * { box-sizing: border-box; }
-
+    *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; }
-
-    main {
-      padding: clamp(1rem, 2vw, 2.5rem) clamp(1rem, 4vw, 8rem) 2rem;
-    }
-
     h1, h2, p { margin: 0; }
+    .wrap {
+      width: min(100% - 2rem, 76rem);
+      margin-inline: auto;
+      padding-block: clamp(1rem, 2vw, 3.75rem) 2rem;
+    }
 
     .masthead {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(min(48%, 6.5rem), 32%);
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: clamp(.5rem, 3vw, 5rem);
-      padding: clamp(.75rem, 1.4vw, 1.65rem) clamp(.625rem, 3vw, 4rem);
-      background: var(--red);
+      gap: .75rem;
+      padding: clamp(.75rem, 1.8vw, 1.5rem) clamp(.75rem, 2.8vw, 2rem);
       color: var(--paper);
+      background: var(--studio-red);
     }
-
     .brand {
       display: grid;
       grid-template-columns: minmax(0, 8fr) minmax(0, 12fr);
       align-items: center;
       gap: 9%;
-      max-width: clamp(8.5rem, 21vw, 23rem);
+      width: clamp(6.7rem, 18vw, 12rem);
     }
-
     .stamp {
       position: relative;
       container-type: inline-size;
       aspect-ratio: 8 / 9;
-      background: var(--paper);
       color: #191b1c;
-      font: 700 1rem/1 var(--heading-font);
+      background: var(--paper);
+      font: 700 1rem/1 var(--display);
     }
-
     .stamp::after {
       content: "";
       position: absolute;
@@ -65,24 +63,9 @@
       height: 2.8%;
       background: currentColor;
     }
-
-    .stamp-top, .stamp-six {
-      position: absolute;
-      transform-origin: left center;
-    }
-
-    .stamp-top {
-      inset: .7% auto auto 8.7%;
-      font-size: 56.4cqw;
-      transform: scaleX(1.43);
-    }
-
-    .stamp-six {
-      inset: 53% auto auto 31.1%;
-      font-size: 47.6cqw;
-      transform: scaleX(1.98);
-    }
-
+    .stamp-top, .stamp-six { position: absolute; transform-origin: left center; }
+    .stamp-top { inset: .7% auto auto 8.7%; font-size: 56.4cqw; transform: scaleX(1.43); }
+    .stamp-six { inset: 53% auto auto 31.1%; font-size: 47.6cqw; transform: scaleX(1.98); }
     .stamp-dot {
       position: absolute;
       inset: 79.2% auto auto 13.3%;
@@ -92,135 +75,72 @@
       background: currentColor;
       font-size: 0;
     }
-
-    .wordmark {
-      container-type: inline-size;
-    }
-
-    .wordmark > span {
-      display: block;
-      font: 500 59cqw/1 var(--heading-font);
-      margin-inline-start: -4.5cqw;
-    }
-
+    .wordmark { container-type: inline-size; }
+    .wordmark span { display: block; font: 500 59cqw/1 var(--display); margin-inline-start: -4.5cqw; }
     .tagline {
-      border-inline-start: .075em solid currentColor;
-      padding-inline-start: clamp(.5rem, 2.5vw, 5rem);
-      color: #fffaf1;
-      font: 500 clamp(.875rem, .625rem + .65vw, 2rem)/1.2 var(--heading-font);
-      overflow-wrap: anywhere;
+      border-inline-start: 1px solid currentColor;
+      padding-inline-start: clamp(.55rem, 2vw, 1.25rem);
+      font: 600 clamp(.875rem, 1.2vw, 1.15rem)/1.2 var(--display);
     }
 
     .product {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
-      min-height: clamp(29rem, 61svh, 60rem);
-      margin-top: clamp(1rem, 2vw, 2.5rem);
-      border-block: 1px solid #827460;
-      color: var(--ink);
-      font-size: var(--body-size);
-      text-decoration: none;
+      grid-template-columns: minmax(0, 30rem) minmax(6rem, 11rem);
+      grid-template-areas: "title mark" "description mark" "action mark";
+      justify-content: space-between;
+      align-items: center;
+      gap: .8rem clamp(2rem, 6vw, 4.5rem);
+      border-block: 1px solid var(--rule);
+      margin-block: clamp(1.25rem, 3vw, 2.5rem) 1.25rem;
+      padding: clamp(1.25rem, 4vw, 3.125rem) clamp(.75rem, 4vw, 3rem);
     }
-
-    .product-copy {
-      display: grid;
-      align-content: center;
-      justify-items: start;
-      gap: 1.1em;
-      padding: clamp(1.25rem, 3.75vw, 5rem);
-    }
-
-    .product h2 {
-      font: 600 clamp(2.5rem, 5.2vw, 9rem)/.98 var(--heading-font);
-      overflow-wrap: anywhere;
-    }
-
-    .product p {
-      max-width: 34ch;
-      color: #514638;
-    }
-
+    .product h2 { grid-area: title; font: 600 clamp(2.15rem, 5vw, 4.125rem)/1.02 var(--display); }
+    .product p { grid-area: description; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.1875rem); max-width: 39ch; }
+    .product-mark { grid-area: mark; display: block; width: 100%; aspect-ratio: 1; height: auto; }
     .product-link {
+      grid-area: action;
+      justify-self: start;
       display: inline-flex;
       align-items: center;
-      min-height: 2.75rem;
-      padding: .6em 1em;
-      background: #a53425;
+      min-height: 48px;
+      padding: .6rem 1rem;
+      margin-top: .3rem;
       color: #fffaf1;
-      font-family: var(--heading-font);
-      font-weight: 600;
+      background: var(--action);
+      font: 700 1.05rem/1.25 var(--display);
+      text-decoration: none;
     }
+    .product-link:hover { background: #79251b; text-decoration: underline; }
+    .product-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    footer { color: var(--muted); font-size: .95rem; }
 
-    .project-art {
-      display: grid;
-      place-items: center;
-      padding: clamp(1rem, 5vw, 6rem);
-      background: #e4dac5;
-    }
-
-    .project-art img {
-      display: block;
-      width: min(67%, 34rem);
-      height: auto;
-    }
-
-    .product:focus-visible {
-      outline: 2px solid var(--ink);
-      outline-offset: 4px;
-    }
-
-    .product:focus-visible .product-link {
-      text-decoration: underline;
-      text-underline-offset: .15em;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .product:hover .product-link {
-        text-decoration: underline;
-        text-underline-offset: .15em;
-      }
-    }
-
-    footer {
-      margin-top: clamp(1rem, 2vw, 2.5rem);
-      color: #4a453d;
-      font-size: clamp(.9375rem, .875rem + .2vw, 1.2rem);
-    }
-
-    @media (max-width: 54rem) {
+    @media (max-width: 42rem) {
       .product {
-        grid-template-columns: minmax(0, 1fr);
-        min-height: 0;
+        grid-template-columns: minmax(0, 1fr) clamp(2.75rem, 14vw, 4rem);
+        grid-template-areas: "title mark" "description description" "action action";
+        gap: .75rem;
       }
-
-      .project-art { min-height: clamp(12rem, 52vw, 24rem); }
-      .project-art img { width: min(50%, 14rem); }
     }
-
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <div class="masthead">
-        <h1 class="brand" aria-label="37.6 East">
-          <span class="stamp"><span class="stamp-top">37</span><span class="stamp-dot">.</span><span class="stamp-six">6</span></span>
-          <span class="wordmark"><span>East</span></span>
-        </h1>
-        <p class="tagline">Independent<br> software studio</p>
-      </div>
+  <div class="wrap">
+    <header class="masthead">
+      <h1 class="brand" aria-label="37.6 East">
+        <span class="stamp" aria-hidden="true"><span class="stamp-top">37</span><span class="stamp-dot">.</span><span class="stamp-six">6</span></span>
+        <span class="wordmark" aria-hidden="true"><span>East</span></span>
+      </h1>
+      <p class="tagline">Independent<br>software studio</p>
     </header>
-    <a class="product" href="https://376east.github.io/prismestra/" aria-labelledby="product-link">
-      <div class="product-copy">
-        <h2>Prismestra</h2>
+    <main>
+      <section class="product" aria-labelledby="prismestra">
+        <h2 id="prismestra">Prismestra</h2>
         <p>Sync your PC lighting, LED strips and compatible room lights in one scene on Windows.</p>
-        <span class="product-link" id="product-link">Explore Prismestra</span>
-      </div>
-      <div class="project-art" aria-hidden="true">
-        <img src="assets/prismestra/mark.svg" alt="" width="40" height="40">
-      </div>
-    </a>
+        <img class="product-mark" src="assets/prismestra/mark.svg" width="40" height="40" alt="">
+        <a class="product-link" href="https://376east.github.io/prismestra/">Explore Prismestra</a>
+      </section>
+    </main>
     <footer>37.6 East is based in Moscow.</footer>
-  </main>
+  </div>
 </body>
 </html>
