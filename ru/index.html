@@ -9,8 +9,8 @@
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="../site.css">
-  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../site.css?v=theme-action">
+  <script src="../theme.js?v=theme-action"></script>
 </head>
 <body>
   <div class="wrap">
@@ -38,9 +38,13 @@
           <a href="../" lang="en" hreflang="en" aria-label="English">EN</a>
           <a href="./" lang="ru" hreflang="ru" aria-current="page" aria-label="Русский">RU</a>
         </nav>
-        <button id="theme-toggle" type="button" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема" hidden>
+        <button id="theme-toggle" type="button" aria-label="Тёмная тема" title="Тёмная тема" data-dark-label="Тёмная тема" data-red-label="Красная тема" hidden>
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/>
+            <path class="theme-moon" d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/>
+            <g class="theme-sun">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+            </g>
           </svg>
         </button>
       </div>

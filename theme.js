@@ -20,7 +20,9 @@
     function update() {
       page.dataset.theme = dark ? 'dark' : 'red';
       themeColor.content = dark ? '#101010' : '#c74834';
-      button.setAttribute('aria-pressed', String(dark));
+      const actionLabel = dark ? button.dataset.redLabel : button.dataset.darkLabel;
+      button.setAttribute('aria-label', actionLabel);
+      button.title = actionLabel;
     }
 
     button.addEventListener('click', () => {
