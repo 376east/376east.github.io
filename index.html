@@ -8,128 +8,8 @@
   <title>37.6 East · Independent software studio</title>
   <link rel="icon" href="https://avatars.githubusercontent.com/u/359129523?v=4&amp;s=64">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&amp;display=swap">
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #ffffff;
-      --ink: #000000;
-      --studio-red: #c74834;
-      --rule: color-mix(in srgb, var(--paper) 35%, var(--studio-red));
-      --display: "Saira Semi Condensed", "Arial Narrow", system-ui, sans-serif;
-      color: var(--paper);
-      background: var(--studio-red);
-      font: 1rem/1.5 system-ui, sans-serif;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; }
-    h1, h2, p { margin: 0; }
-    .wrap {
-      width: min(100% - 2rem, 76rem);
-      margin-inline: auto;
-      padding-block: clamp(1rem, 2vw, 3.75rem) 2rem;
-    }
-
-    .masthead {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: .75rem;
-      padding: clamp(.75rem, 1.8vw, 1.5rem) clamp(.75rem, 2.8vw, 2rem);
-      color: var(--ink);
-      background: var(--paper);
-    }
-    .brand {
-      display: grid;
-      grid-template-columns: minmax(0, 8fr) minmax(0, 12fr);
-      align-items: center;
-      gap: 9%;
-      width: clamp(6.7rem, 18vw, 12rem);
-    }
-    .stamp {
-      position: relative;
-      container-type: inline-size;
-      aspect-ratio: 8 / 9;
-      color: #191b1c;
-      background: var(--paper);
-      font: 700 1rem/1 var(--display);
-    }
-    .stamp::after {
-      content: "";
-      position: absolute;
-      inset: 50% 10% auto;
-      height: 2.8%;
-      background: currentColor;
-    }
-    .stamp-top, .stamp-six { position: absolute; transform-origin: left center; }
-    .stamp-top { inset: .7% auto auto 8.7%; font-size: 56.4cqw; transform: scaleX(1.43); }
-    .stamp-six { inset: 53% auto auto 31.1%; font-size: 47.6cqw; transform: scaleX(1.98); }
-    .stamp-dot {
-      position: absolute;
-      inset: 79.2% auto auto 13.3%;
-      width: 12.1%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: currentColor;
-      font-size: 0;
-    }
-    .wordmark { container-type: inline-size; }
-    .wordmark span { display: block; font: 500 59cqw/1 var(--display); margin-inline-start: -4.5cqw; }
-    .tagline {
-      border-inline-start: 1px solid currentColor;
-      padding-inline-start: clamp(.55rem, 2vw, 1.25rem);
-      font: 600 clamp(.875rem, 1.2vw, 1.15rem)/1.2 var(--display);
-    }
-
-    .product {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 30rem) minmax(6rem, 11rem);
-      grid-template-areas: "title mark" "description mark" "action mark";
-      justify-content: space-between;
-      align-items: center;
-      gap: .8rem clamp(2rem, 6vw, 4.5rem);
-      border-block: 1px solid var(--rule);
-      margin-block: clamp(1.25rem, 3vw, 2.5rem) 1.25rem;
-      padding: clamp(1.25rem, 4vw, 3.125rem) clamp(.75rem, 4vw, 3rem);
-    }
-    .product::before {
-      content: "";
-      position: absolute;
-      inset: -2px auto auto 0;
-      width: 3.25rem;
-      height: 3px;
-      background: var(--paper);
-    }
-    .product h2 { grid-area: title; font: 600 clamp(2.15rem, 5vw, 4.125rem)/1.02 var(--display); }
-    .product p { grid-area: description; font-size: clamp(1rem, 1.5vw, 1.1875rem); max-width: 39ch; }
-    .product-mark { grid-area: mark; display: block; width: 100%; aspect-ratio: 1; height: auto; color-scheme: dark; }
-    .product-link {
-      grid-area: action;
-      justify-self: start;
-      display: inline-flex;
-      align-items: center;
-      gap: .75rem;
-      min-height: 48px;
-      padding: .6rem 1rem;
-      margin-top: .3rem;
-      color: var(--ink);
-      background: var(--paper);
-      font: 700 1.05rem/1.25 var(--display);
-      text-decoration: none;
-    }
-    .product-link:hover { text-decoration: underline; }
-    .product-link:focus-visible { outline: 3px solid var(--paper); outline-offset: 4px; }
-    footer { font-size: .95rem; }
-
-    @media (max-width: 42rem) {
-      .product {
-        grid-template-columns: minmax(0, 1fr) clamp(2.75rem, 14vw, 4rem);
-        grid-template-areas: "title mark" "description description" "action action";
-        gap: .75rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="site.css">
+  <script src="theme.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -140,11 +20,20 @@
       </h1>
       <p class="tagline">Independent<br>software studio</p>
     </header>
+    <div class="preferences">
+      <nav class="language-options" aria-label="Language">
+        <a href="./" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="ru/" lang="ru" hreflang="ru">Русский</a>
+      </nav>
+      <button id="theme-toggle" type="button" aria-pressed="false" hidden>Dark theme</button>
+    </div>
     <main>
       <section class="product" aria-labelledby="prismestra">
         <h2 id="prismestra">Prismestra</h2>
         <p>Sync your PC lighting, LED strips and compatible room lights in one scene on Windows.</p>
-        <img class="product-mark" src="assets/prismestra/mark.svg" width="40" height="40" alt="">
+        <svg class="product-mark" viewBox="0 0 40 40" width="40" height="40" fill="#ffffff" aria-hidden="true">
+          <path d="M4 6H36L24 17ZM4 10L24 21L17 33ZM4 16L13 34H4Z"/>
+        </svg>
         <a class="product-link" href="https://376east.github.io/prismestra/">Explore Prismestra <span aria-hidden="true">→</span></a>
       </section>
     </main>
