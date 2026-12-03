@@ -6,7 +6,8 @@
   <meta name="description" content="Independent software from Moscow by 37.6 East.">
   <meta name="theme-color" content="#c74834">
   <title>37.6 East · Independent software studio</title>
-  <link rel="icon" href="https://avatars.githubusercontent.com/u/359129523?v=4&amp;s=64">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&amp;display=swap">
   <link rel="stylesheet" href="site.css">
   <script src="theme.js"></script>
@@ -20,13 +21,6 @@
       </h1>
       <p class="tagline">Independent<br>software studio</p>
     </header>
-    <div class="preferences">
-      <nav class="language-options" aria-label="Language">
-        <a href="./" lang="en" hreflang="en" aria-current="page">English</a>
-        <a href="ru/" lang="ru" hreflang="ru">Русский</a>
-      </nav>
-      <button id="theme-toggle" type="button" aria-pressed="false" hidden>Dark theme</button>
-    </div>
     <main>
       <section class="product" aria-labelledby="prismestra">
         <h2 id="prismestra">Prismestra</h2>
@@ -37,7 +31,20 @@
         <a class="product-link" href="https://376east.github.io/prismestra/">Explore Prismestra <span aria-hidden="true">→</span></a>
       </section>
     </main>
-    <footer>Independent software from Moscow.</footer>
+    <footer class="site-footer">
+      <p>Independent software from Moscow.</p>
+      <div class="preferences">
+        <nav class="language-options" aria-label="Language">
+          <a href="./" lang="en" hreflang="en" aria-current="page" aria-label="English">EN</a>
+          <a href="ru/" lang="ru" hreflang="ru" aria-label="Русский">RU</a>
+        </nav>
+        <button id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme" title="Dark theme" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/>
+          </svg>
+        </button>
+      </div>
+    </footer>
   </div>
 </body>
 </html>
