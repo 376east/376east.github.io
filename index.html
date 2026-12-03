@@ -14,6 +14,8 @@
       --paper: #f1ead9;
       --ink: #181a19;
       --red: #c74834;
+      --body-size: clamp(1rem, .875rem + .35vw, 1.65rem);
+      --heading-font: "Saira Semi Condensed", "Arial Narrow", system-ui, sans-serif;
       color: var(--ink);
       background: var(--paper);
       font: 1rem/1.5 system-ui, sans-serif;
@@ -24,63 +26,88 @@
     body { margin: 0; }
 
     main {
-      max-width: 62rem;
-      margin-inline: auto;
-      padding: clamp(1.25rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem) 4rem;
+      padding: clamp(1rem, 4vw, 4rem) clamp(1rem, 6vw, 20rem) 4rem;
     }
 
     h1, h2, h3, p { margin: 0; }
 
-    .masthead { background: var(--red); }
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1.2fr);
+      align-items: center;
+      gap: clamp(1rem, 4vw, 7rem);
+      padding: clamp(1rem, 3vw, 4rem) clamp(1rem, 5vw, 9rem);
+      background: var(--red);
+      color: var(--paper);
+    }
 
-    .masthead img {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: clamp(.85rem, 4vw, 7rem);
+    }
+
+    .brand svg {
       display: block;
-      width: 100%;
       height: auto;
     }
 
-    .mobile-brand { display: none; }
-
-    .intro {
-      margin-top: 1.25rem;
-      font-size: 1.125rem;
+    .stamp {
+      width: 35%;
+      max-width: 20rem;
     }
 
-    section { margin-top: clamp(2.5rem, 7vw, 4.5rem); }
+    .wordmark {
+      width: 54%;
+      max-width: 31rem;
+    }
 
-    h2, h3, .mobile-brand, .product a {
-      font-family: "Saira Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+    .tagline {
+      border-inline-start: .075em solid currentColor;
+      padding-inline-start: clamp(1rem, 3vw, 5rem);
+      font: 500 clamp(1.125rem, .5rem + 1.35vw, 3.5rem)/1.15 var(--heading-font);
+    }
+
+    .intro {
+      margin-top: clamp(1rem, 2vw, 2.5rem);
+      font-size: var(--body-size);
+    }
+
+    section { margin-top: clamp(2.5rem, 5vw, 6rem); }
+
+    h2, h3, .product a {
+      font-family: var(--heading-font);
       font-weight: 600;
     }
 
     h2 {
-      margin-bottom: .65rem;
-      font-size: 1.25rem;
+      margin-bottom: .65em;
+      font-size: clamp(1.25rem, 1rem + .6vw, 2.2rem);
     }
 
     .product {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: .75rem 2rem;
-      padding-block: 1.25rem;
+      gap: .75rem clamp(2rem, 6vw, 8rem);
+      padding-block: clamp(1.25rem, 2vw, 3rem);
       border-block: 1px solid var(--ink);
+      font-size: var(--body-size);
     }
 
     h3 {
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 4rem);
       line-height: 1.15;
       margin-bottom: .4rem;
     }
 
-    .product p { max-width: 42ch; }
+    .product p { max-width: 50ch; }
 
     .product a {
       display: inline-flex;
       align-items: center;
       min-height: 2.75rem;
-      padding: .5rem .9rem;
+      padding: .55em 1em;
       background: var(--ink);
       color: var(--paper);
       text-decoration: none;
@@ -93,46 +120,54 @@
       outline-offset: 4px;
     }
 
-    @media (max-width: 38rem) {
-      .desktop-brand { display: none; }
+    @media (max-width: 75rem) {
+      .tagline { color: #fff; }
+    }
 
-      .mobile-brand {
-        display: flex;
-        align-items: center;
-        gap: clamp(.5rem, 3vw, 1rem);
-        padding: .75rem;
-        color: #fff;
-        font-size: 1rem;
-        line-height: 1.2;
+    @media (max-width: 42rem) {
+      .masthead {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .85rem;
       }
 
-      .mobile-brand img {
-        width: clamp(4.5rem, 23vw, 7rem);
-        flex: none;
+      .stamp { max-width: 6rem; }
+
+      .wordmark { max-width: 9.5rem; }
+
+      .tagline {
+        border: 0;
+        padding: 0;
       }
 
-      .wordmark {
-        display: block;
-        margin-bottom: .2rem;
-        color: var(--paper);
-        font-size: clamp(2.25rem, 9vw, 3.5rem);
-        line-height: 1;
-      }
+      .tagline br { display: none; }
     }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <h1 class="masthead">
-        <picture class="desktop-brand">
-          <img src="https://raw.githubusercontent.com/376east/.github/a2399def339b519a7ca2bfa50d507a20902eb6b6/profile/assets/studio-header.png" width="1720" height="344" alt="37.6 East. Independent software studio.">
-        </picture>
-        <span class="mobile-brand">
-          <img src="https://avatars.githubusercontent.com/u/359129523?v=4&amp;s=256" width="256" height="256" alt="37.6">
-          <span><span class="wordmark">East</span>Independent software studio</span>
-        </span>
-      </h1>
+      <div class="masthead">
+        <h1 class="brand" aria-label="37.6 East">
+          <!-- Outlines traced from the published 37.6 East GitHub profile header. -->
+          <svg class="stamp" viewBox="0 0 256 288" aria-hidden="true">
+            <path fill="var(--paper)" d="M0 0h256v288H0z"/>
+            <path fill="#191b1c" fill-rule="evenodd" d="M25 145 231 145 231 153 25 153z
+              M30 42 31 42 31 27 35 27 35 26 56 25 56 24 84 24 84 25 93 25 93 26 102 27 102 28 105 28 105 29 111 31 117 37 118 42 119 42 119 46 120 46 119 59 118 59 116 65 113 68 111 68 108 71 99 73 99 74 107 76 107 77 113 79 118 84 118 86 120 88 121 103 120 103 120 108 118 110 118 113 108 121 105 121 103 123 100 123 100 124 94 124 94 125 55 126 55 125 31 124 30 123 30 106 37 106 37 107 82 107 82 106 86 105 87 102 88 102 88 88 85 85 79 84 79 83 50 83 50 65 81 65 81 64 84 64 87 60 87 48 86 48 86 46 84 46 83 44 79 44 79 43 31 44z
+              M34 241 35 241 35 238 38 235 38 233 41 232 42 230 48 229 48 228 56 229 64 236 65 249 64 249 64 252 56 259 52 259 52 260 44 259 41 256 39 256 38 253 36 252 35 247 34 247z
+              M91 205 92 205 92 198 93 198 94 191 95 191 96 187 99 185 99 183 102 182 104 179 106 179 110 176 116 175 116 174 127 173 127 172 139 172 139 171 170 171 170 172 185 172 185 173 200 174 201 175 201 188 147 187 147 188 136 189 130 195 129 209 132 209 134 207 137 207 137 206 141 206 141 205 146 205 146 204 182 204 182 205 193 206 193 207 198 208 199 210 201 210 207 218 207 222 208 222 207 240 206 240 204 246 201 249 199 249 198 251 196 251 194 253 187 254 187 255 182 255 182 256 130 257 130 256 119 256 119 255 115 255 115 254 111 254 111 253 108 253 108 252 104 251 103 249 101 249 98 246 98 244 96 243 96 241 93 237 92 226 91 226z
+              M129 225 130 237 134 241 137 241 137 242 165 242 165 241 168 241 171 238 171 235 172 235 171 223 168 220 165 220 165 219 137 219 137 220 133 220 132 222 130 222 130 225z
+              M136 26 137 25 228 25 229 26 229 41 228 41 222 55 220 56 216 66 214 67 210 77 208 78 204 88 202 89 198 99 196 100 192 110 190 111 190 113 189 113 189 115 188 115 188 117 187 117 187 119 186 119 186 121 184 122 183 125 149 125 149 123 150 123 151 119 153 118 155 112 157 111 159 105 161 104 163 98 165 97 167 91 169 90 171 84 173 83 175 77 177 76 180 68 182 67 184 61 186 60 186 58 187 58 188 54 190 53 190 51 191 51 192 47 194 46 194 44 137 44 136 43z"/>
+          </svg>
+          <svg class="wordmark" viewBox="0 0 376 155" aria-hidden="true">
+            <path fill="currentColor" fill-rule="evenodd" d="M0 0 88 0 88 19 23 19 23 67 79 67 79 86 78 87 25 87 25 86 23 87 23 135 88 135 88 154 0 154z
+              M108 109 109 109 110 102 111 102 112 98 114 97 114 95 116 93 122 91 122 90 130 89 130 88 172 88 173 87 172 68 171 68 171 65 170 65 168 60 166 60 164 58 160 58 160 57 150 57 150 56 139 56 139 57 127 57 127 58 114 59 114 42 115 41 128 40 128 39 137 39 137 38 161 38 161 39 168 39 168 40 173 40 173 41 179 42 188 49 188 51 190 52 191 57 192 57 193 67 194 67 194 154 175 154 175 152 174 152 174 139 171 140 170 144 168 145 168 147 166 147 166 149 164 149 161 152 155 153 155 154 130 155 130 154 125 154 123 152 120 152 119 150 117 150 112 145 109 134 108 134z
+              M129 112 129 128 130 128 130 131 133 135 140 136 140 137 156 137 156 136 161 136 161 135 165 134 169 130 170 125 171 125 171 121 172 121 173 104 172 103 138 103 138 104 134 104 130 108 130 112z
+              M219 65 220 65 221 56 222 56 224 50 230 44 232 44 236 41 239 41 239 40 250 39 250 38 251 39 252 38 268 38 268 39 271 38 271 39 280 39 280 40 292 41 292 43 293 43 293 59 278 58 278 57 267 57 267 56 250 57 250 58 247 58 247 59 243 60 243 62 241 64 241 67 240 67 240 77 241 77 242 83 244 83 246 85 251 85 251 86 281 89 281 90 289 92 294 97 294 99 296 101 296 104 297 104 297 108 298 108 298 132 297 132 297 136 296 136 296 139 295 139 294 143 292 144 292 146 289 149 287 149 286 151 284 151 282 153 273 154 273 155 241 155 241 154 230 154 230 153 223 153 222 152 222 136 223 135 226 135 226 136 239 136 239 137 265 137 265 136 270 136 270 135 274 134 276 132 276 129 277 129 277 113 276 113 275 109 270 108 270 107 255 106 255 105 249 105 249 104 241 104 241 103 232 102 229 99 227 99 224 96 224 94 222 93 221 86 220 86z
+              M312 40 330 40 331 39 331 7 353 7 352 8 352 38 354 40 376 40 376 57 375 58 353 58 352 59 352 154 331 154 331 58 312 58z"/>
+          </svg>
+        </h1>
+        <p class="tagline">Independent<br> software studio</p>
+      </div>
       <p class="intro">37.6 East is based in Moscow.</p>
     </header>
     <section aria-labelledby="products">
