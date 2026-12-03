@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="37.6 East is an independent software studio behind Prismestra, a Windows app for lighting your PC and room.">
+  <meta name="theme-color" content="#10151c">
+  <title>37.6 East · Independent software studio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      color: #f2f4f7;
+      background: #10151c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      border-top: 4px solid #c6ff8e;
+    }
+
+    main {
+      max-width: 62rem;
+      margin-inline: auto;
+      padding: clamp(2.5rem, 11vw, 8rem) clamp(1.25rem, 5vw, 3rem) 4rem;
+    }
+
+    h1, h2, p { margin: 0; }
+
+    h1 {
+      font-size: clamp(3rem, 11vw, 8rem);
+      line-height: .96;
+      font-weight: 650;
+      letter-spacing: -.075em;
+    }
+
+    .intro p {
+      margin-top: 1.25rem;
+      color: #c5ceda;
+      font-size: clamp(1.125rem, 3vw, 1.5rem);
+    }
+
+    section {
+      margin-top: clamp(3rem, 9vw, 6rem);
+    }
+
+    h2 {
+      margin-bottom: .85rem;
+      font-size: .9375rem;
+      font-weight: 600;
+      color: #c5ceda;
+    }
+
+    .product {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem 2rem;
+      padding: clamp(1.25rem, 4vw, 2rem);
+      border: 1px solid #415264;
+      border-radius: .75rem;
+      background: #18212c;
+    }
+
+    h3 {
+      margin: 0 0 .4rem;
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+      letter-spacing: -.035em;
+    }
+
+    .product p {
+      max-width: 38ch;
+      color: #c5ceda;
+      line-height: 1.55;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      max-width: 100%;
+      padding: .65rem 1rem;
+      border-radius: .45rem;
+      background-color: #c6ff8e;
+      color: #182316;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    a:hover { background-color: #deffbc; }
+
+    a:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>37.6 East</h1>
+      <p>Independent software studio.</p>
+    </header>
+    <section aria-labelledby="products">
+      <h2 id="products">Products</h2>
+      <article class="product">
+        <div>
+          <h3>Prismestra</h3>
+          <p>Bring your PC and room lighting into one scene on Windows.</p>
+        </div>
+        <a href="https://376east.github.io/prismestra/">Explore Prismestra</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
