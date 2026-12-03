@@ -8,6 +8,8 @@
   <title>37.6 East · Independent software studio</title>
   <link rel="icon" href="https://avatars.githubusercontent.com/u/359129523?v=4&amp;s=64">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/prismestra/scene.css">
+  <script type="module" src="assets/prismestra/scene-preview.mjs"></script>
   <style>
     :root {
       color-scheme: light;
@@ -26,7 +28,7 @@
     body { margin: 0; }
 
     main {
-      padding: clamp(1rem, 4vw, 4rem) clamp(1rem, 6vw, 20rem) 4rem;
+      padding: clamp(1rem, 2vw, 2.5rem) clamp(1rem, 4vw, 8rem) 2rem;
     }
 
     h1, h2, h3, p { margin: 0; }
@@ -36,7 +38,7 @@
       grid-template-columns: minmax(0, 1fr) minmax(min(48%, 6.5rem), 32%);
       align-items: center;
       gap: clamp(.5rem, 3vw, 5rem);
-      padding: clamp(.75rem, 3vw, 4rem) clamp(.625rem, 4vw, 9rem);
+      padding: clamp(.75rem, 1.4vw, 1.65rem) clamp(.625rem, 3vw, 4rem);
       background: var(--red);
       color: var(--paper);
     }
@@ -46,7 +48,7 @@
       grid-template-columns: minmax(0, 8fr) minmax(0, 12fr);
       align-items: center;
       gap: 9%;
-      max-width: 55rem;
+      max-width: clamp(8.5rem, 21vw, 23rem);
     }
 
     .stamp {
@@ -107,59 +109,66 @@
       border-inline-start: .075em solid currentColor;
       padding-inline-start: clamp(.5rem, 2.5vw, 5rem);
       color: #fffaf1;
-      font: 500 clamp(.875rem, .5rem + 1.35vw, 3.5rem)/1.2 var(--heading-font);
+      font: 500 clamp(.875rem, .625rem + .65vw, 2rem)/1.2 var(--heading-font);
       overflow-wrap: anywhere;
-    }
-
-    .intro {
-      margin-top: clamp(1rem, 2vw, 2.5rem);
-      font-size: var(--body-size);
-    }
-
-    section { margin-top: clamp(2.5rem, 5vw, 6rem); }
-
-    h2, h3, .product a {
-      font-family: var(--heading-font);
-      font-weight: 600;
-    }
-
-    h2 {
-      margin-bottom: .65em;
-      font-size: clamp(1.25rem, 1rem + .6vw, 2.2rem);
     }
 
     .product {
       display: grid;
-      justify-items: start;
-      gap: .75em;
-      padding-block: clamp(1.25rem, 2vw, 3rem);
-      border-block: 1px solid var(--ink);
+      grid-template-columns: minmax(0, 1fr) minmax(0, min(66%, 102svh));
+      margin-top: clamp(1rem, 2vw, 2.5rem);
+      background: #1d1924;
+      color: #fffaf1;
       font-size: var(--body-size);
     }
 
-    h3 {
-      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 4rem);
-      line-height: 1.15;
-      margin-bottom: .4rem;
+    .product-copy {
+      display: grid;
+      align-content: center;
+      justify-items: start;
+      gap: 1.1em;
+      padding: clamp(1.25rem, 3.75vw, 5rem);
     }
 
-    .product p { max-width: 50ch; }
+    .product h2 {
+      font: 600 clamp(2.5rem, 5vw, 8rem)/.98 var(--heading-font);
+      overflow-wrap: anywhere;
+    }
+
+    .product p {
+      max-width: 34ch;
+      color: #e5dfed;
+    }
 
     .product a {
       display: inline-flex;
       align-items: center;
       min-height: 2.75rem;
-      padding: .55em 1em;
-      background: var(--ink);
-      color: var(--paper);
+      padding: .6em 1em;
+      background: #e1d6fa;
+      color: #20192b;
+      font-family: var(--heading-font);
+      font-weight: 600;
       text-decoration: none;
     }
 
     .product a:hover { text-decoration: underline; }
 
     .product a:focus-visible {
-      outline: 2px solid var(--ink);
+      outline: 2px solid #fffaf1;
       outline-offset: 4px;
+    }
+
+    footer {
+      margin-top: clamp(1rem, 2vw, 2.5rem);
+      color: #4a453d;
+      font-size: clamp(.9375rem, .875rem + .2vw, 1.2rem);
+    }
+
+    @media (max-width: 54rem) {
+      .product {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
   </style>
@@ -174,18 +183,36 @@
         </h1>
         <p class="tagline">Independent<br> software studio</p>
       </div>
-      <p class="intro">37.6 East is based in Moscow.</p>
     </header>
-    <section aria-labelledby="products">
-      <h2 id="products">Products</h2>
-      <article class="product">
-        <div>
-          <h3>Prismestra</h3>
-          <p>Bring your PC and room lighting into one scene on Windows.</p>
-        </div>
+    <section class="product" aria-labelledby="prismestra">
+      <div class="product-copy">
+        <h2 id="prismestra">Prismestra</h2>
+        <p>Sync your PC lighting, LED strips and compatible room lights in one scene on Windows.</p>
         <a href="https://376east.github.io/prismestra/">Explore Prismestra</a>
-      </article>
+      </div>
+      <figure class="scene" id="scene">
+        <input class="scene-choice" type="radio" name="effect" id="scene-miami" checked>
+        <input class="scene-choice" type="radio" name="effect" id="scene-breathing">
+        <input class="scene-choice" type="radio" name="effect" id="scene-rainbow">
+        <div class="scene-frame" id="scene-art" role="img" aria-label="Prismestra over a montage of different desks with synchronized lighting">
+          <div class="scene-shot is-current" data-shot="1" aria-hidden="true">
+            <img class="scene-photo" src="assets/prismestra/poster.webp" alt="" width="720" height="480" fetchpriority="high">
+            <div class="scene-light"></div>
+          </div>
+          <div class="scene-shot" aria-hidden="true"><div class="scene-light"></div></div>
+          <div class="scene-wordmark" aria-hidden="true"><img src="assets/prismestra/mark.svg" alt="" width="40" height="40">Prismestra</div>
+        </div>
+        <figcaption class="scene-controls">
+          <div class="scene-options" role="group" aria-label="Lighting scenes">
+            <label class="scene-option" for="scene-miami">Miami</label>
+            <label class="scene-option" for="scene-breathing">Breathing</label>
+            <label class="scene-option" for="scene-rainbow">Rainbow</label>
+          </div>
+          <button class="scene-option scene-pause" type="button" aria-controls="scene-art" hidden>Pause</button>
+        </figcaption>
+      </figure>
     </section>
+    <footer>37.6 East is based in Moscow.</footer>
   </main>
 </body>
 </html>
