@@ -33,25 +33,25 @@
 
     .masthead {
       display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 1.2fr);
+      grid-template-columns: minmax(0, 1fr) minmax(min(48%, 6.5rem), 32%);
       align-items: center;
-      gap: clamp(1rem, 4vw, 7rem);
-      padding: clamp(1rem, 3vw, 4rem) clamp(1rem, 5vw, 9rem);
+      gap: clamp(.5rem, 3vw, 5rem);
+      padding: clamp(.75rem, 3vw, 4rem) clamp(.625rem, 4vw, 9rem);
       background: var(--red);
       color: var(--paper);
     }
 
     .brand {
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 12fr);
       align-items: center;
-      gap: clamp(.85rem, 4vw, 7rem);
+      gap: 9%;
+      max-width: 55rem;
     }
 
     .stamp {
       position: relative;
       container-type: inline-size;
-      width: 35%;
-      max-width: 20rem;
       aspect-ratio: 8 / 9;
       background: var(--paper);
       color: #191b1c;
@@ -95,8 +95,6 @@
 
     .wordmark {
       container-type: inline-size;
-      width: 54%;
-      max-width: 31rem;
     }
 
     .wordmark > span {
@@ -107,8 +105,10 @@
 
     .tagline {
       border-inline-start: .075em solid currentColor;
-      padding-inline-start: clamp(1rem, 3vw, 5rem);
-      font: 500 clamp(1.125rem, .5rem + 1.35vw, 3.5rem)/1.15 var(--heading-font);
+      padding-inline-start: clamp(.5rem, 2.5vw, 5rem);
+      color: #fffaf1;
+      font: 500 clamp(.875rem, .5rem + 1.35vw, 3.5rem)/1.2 var(--heading-font);
+      overflow-wrap: anywhere;
     }
 
     .intro {
@@ -129,10 +129,9 @@
     }
 
     .product {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: .75rem clamp(2rem, 6vw, 8rem);
+      display: grid;
+      justify-items: start;
+      gap: .75em;
       padding-block: clamp(1.25rem, 2vw, 3rem);
       border-block: 1px solid var(--ink);
       font-size: var(--body-size);
@@ -163,27 +162,6 @@
       outline-offset: 4px;
     }
 
-    @media (max-width: 75rem) {
-      .tagline { color: #fff; }
-    }
-
-    @media (max-width: 42rem) {
-      .masthead {
-        grid-template-columns: minmax(0, 1fr);
-        gap: .85rem;
-      }
-
-      .stamp { max-width: 6rem; }
-
-      .wordmark { max-width: 9.5rem; }
-
-      .tagline {
-        border: 0;
-        padding: 0;
-      }
-
-      .tagline br { display: none; }
-    }
   </style>
 </head>
 <body>
