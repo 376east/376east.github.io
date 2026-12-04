@@ -1,0 +1,181 @@
+@font-face {
+  font-family: "Roboto Condensed";
+  src: url("assets/fonts/roboto-condensed-en-ru.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: "Saira Semi Condensed";
+  src: url("assets/fonts/saira-east.woff2") format("woff2");
+  font-weight: 500;
+  font-display: fallback;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --ink: #000000;
+  --surface: #c74834;
+  --rule: color-mix(in srgb, var(--paper) 35%, var(--surface));
+  --wordmark: "Saira Semi Condensed", sans-serif;
+  --ui: "Roboto Condensed", system-ui, sans-serif;
+  color: var(--paper);
+  background: var(--surface);
+  font: 1rem/1.5 var(--ui);
+}
+
+:root[data-theme="dark"] { --surface: #101010; }
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+.wrap {
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
+  padding-block: clamp(1rem, 2vw, 3.75rem) 2rem;
+}
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding: clamp(.75rem, 1.8vw, 1.5rem) clamp(.75rem, 2.8vw, 2rem);
+  color: var(--ink);
+  background: var(--paper);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  /* Keep the same masthead height when replacing the original stamp. */
+  min-height: clamp(2.744rem, 7.371vw, 4.914rem);
+}
+.stamp {
+  display: block;
+  flex: none;
+  width: clamp(2.4375rem, 5.2vw, 4.0625rem);
+  height: auto;
+}
+.wordmark {
+  font: 500 clamp(1.9375rem, 4.4vw, 3rem)/1 var(--wordmark);
+  letter-spacing: -.03em;
+}
+@media (max-width: 32.5rem) {
+  .brand { gap: .4375rem; }
+  .wordmark { font-size: 1.8125rem; }
+}
+.tagline {
+  border-inline-start: 1px solid currentColor;
+  padding-inline-start: clamp(.55rem, 2vw, 1.25rem);
+  font: 600 clamp(.875rem, 1.2vw, 1.15rem)/1.2 var(--ui);
+}
+
+.preferences, .language-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem;
+}
+.preferences a, .preferences button {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  color: var(--paper);
+  background: transparent;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: .9rem;
+  text-underline-offset: .15em;
+}
+.preferences a { text-decoration: none; }
+.preferences a:hover, .preferences [aria-current="page"] { text-decoration: underline; }
+.preferences [aria-current="page"] { font-weight: 700; }
+.preferences button[hidden] { display: none; }
+.preferences button { border-color: var(--paper); cursor: pointer; }
+.theme-sun, :root[data-theme="dark"] .theme-moon { display: none; }
+:root[data-theme="dark"] .theme-sun { display: inline; }
+.preferences a:focus-visible, .preferences button:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
+}
+
+.product {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 30rem) minmax(6rem, 11rem);
+  grid-template-areas: "title mark" "description mark" "action mark";
+  justify-content: space-between;
+  align-items: center;
+  gap: .8rem clamp(2rem, 6vw, 4.5rem);
+  border-block: 1px solid var(--rule);
+  margin-block: clamp(1.25rem, 3vw, 2.5rem) 1.25rem;
+  padding: clamp(1.25rem, 4vw, 3.125rem) clamp(.75rem, 4vw, 3rem);
+}
+.product::before {
+  content: "";
+  position: absolute;
+  inset: -2px auto auto 0;
+  width: 3.25rem;
+  height: 3px;
+  background: var(--paper);
+}
+.product h2 { grid-area: title; font: 600 clamp(2.15rem, 5vw, 4.125rem)/1.02 var(--ui); }
+.product p { grid-area: description; font-size: clamp(1rem, 1.5vw, 1.1875rem); max-width: 39ch; }
+.product-mark { grid-area: mark; display: block; width: 100%; aspect-ratio: 1; height: auto; }
+.product-actions, .studio-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+}
+.product-actions {
+  grid-area: action;
+  justify-self: start;
+  margin-top: .3rem;
+}
+.product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 48px;
+  padding: .6rem 1rem;
+  color: var(--ink);
+  background: var(--paper);
+  font: 700 1.05rem/1.25 var(--ui);
+  text-decoration: none;
+}
+.product-link:hover { text-decoration: underline; }
+.product-link:focus-visible { outline: 3px solid var(--paper); outline-offset: 4px; }
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+.text-link-label {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.text-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+  font-size: .95rem;
+}
+
+@media (max-width: 42rem) {
+  .product {
+    grid-template-columns: minmax(0, 1fr) clamp(2.75rem, 14vw, 4rem);
+    grid-template-areas: "title mark" "description description" "action action";
+    gap: .75rem;
+  }
+}
